@@ -562,9 +562,20 @@
     const completed = state.bodies.filter((body) => body.merging && body.mergeT <= 0);
     if (completed.length) completeMerge(completed[0]);
 
-    const dangerY = state.cy - state.chamberR * .4;
-    const crowded = state.bodies.some((body) => !body.merging &&
-      body.y < dangerY && body.y + body.r > state.cy - state.chamberR * .85);
+    const chamberTop = state.cy - state.chamberR;
+    const dangerY = state.cy - state.chamberR * .55;
+    let occupiedArea = 0;
+    let nearOverflow = false;
+    for (const body of state.bodies) {
+      if (body.merging) continue;
+      const dx = body.x - state.cx;
+      const dy = body.y - state.cy;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (body.y <= chamberTop + body.r || distance + body.r > state.chamberR) continue;
+      occupiedArea += body.r * body.r;
+      if (body.y - body.r < dangerY) nearOverflow = true;
+    }
+    const crowded = occupiedArea / (state.chamberR * state.chamberR) >= .42 && nearOverflow;
     state.dangerTime = crowded ? state.dangerTime + step : Math.max(0, state.dangerTime - step * 2);
     if (state.dangerTime > 2.3) endGame();
     state.combo = performance.now() - state.lastMerge > 2600 && state.combo !== 1 ? 1 : state.combo;
