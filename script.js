@@ -159,7 +159,7 @@
   function geometry() {
     const scale = Math.min(state.width / 380, state.height / 500);
     state.cx = state.width / 2;
-    state.chamberR = Math.min(state.width * .38, state.height * .31, 205 * scale);
+    state.chamberR = Math.min(state.width * .46, state.height * .41, 280 * scale);
     state.chamberR = Math.max(95, state.chamberR);
     state.cy = Math.min(state.height * .66, state.height - state.chamberR - 12);
     state.tunnelHalf = Math.max(21, Math.min(33, state.chamberR * .15));
@@ -524,9 +524,32 @@
       }
       body.born = Math.max(0, body.born - step);
       body.flash = Math.max(0, body.flash - step);
-      body.vy += 410 * step * Math.min(1.25, 1 + body.level * .012);
-      body.vx *= Math.pow(.996, step * 60);
-      body.vy *= Math.pow(.999, step * 60);
+      const dx = body.x - state.cx;
+      const dy = body.y - state.cy;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance > 0.01) {
+        const radialX = dx / distance;
+        const radialY = dy / distance;
+        const gravity = 175 * Math.min(1, distance / 85);
+        body.vx -= radialX * gravity * step;
+        body.vy -= radialY * gravity * step;
+        const topOfChamber = state.cy - state.chamberR;
+        if (distance < state.chamberR && body.y > topOfChamber + 4) {
+          const tangentX = -radialY;
+          const tangentY = radialX;
+          const targetSpeed = Math.sqrt(gravity * distance);
+          const tangentSpeed = body.vx * tangentX + body.vy * tangentY;
+          const orbitResponse = 1 - Math.exp(-1.25 * step);
+          body.vx += tangentX * (targetSpeed - tangentSpeed) * orbitResponse;
+          body.vy += tangentY * (targetSpeed - tangentSpeed) * orbitResponse;
+          const radialSpeed = body.vx * radialX + body.vy * radialY;
+          body.vx -= radialX * radialSpeed * .22 * step;
+          body.vy -= radialY * radialSpeed * .22 * step;
+          body.rotation += tangentSpeed / body.r * step * .12;
+        }
+      }
+      body.vx *= Math.pow(.998, step * 60);
+      body.vy *= Math.pow(.998, step * 60);
       const maxSpeed = 690;
       body.vx = Math.max(-maxSpeed, Math.min(maxSpeed, body.vx));
       body.vy = Math.max(-maxSpeed, Math.min(maxSpeed, body.vy));
