@@ -126,11 +126,16 @@ button { color: inherit; }
 .combo-value { margin-top: 6px; font: 600 19px 'Space Grotesk', sans-serif; color: #ffd176; }
 
 .arena-wrap { min-width: 0; }
-.arena-topline { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 11px; }
+.arena-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 11px; }
 .arena-caption { color: #c5cce2; font-size: 9px; letter-spacing: .85px; }
 .live-dot { width: 5px; height: 5px; margin-right: 5px; background: #83f6ed; box-shadow: 0 0 7px #83f6ed; }
 .caption-separator { color: #4f5876; margin: 0 4px; }
 #modeCaption { color: #7984a3; }
+.arena-tools { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.speed-control { display: flex; gap: 2px; padding: 2px; border: 1px solid rgba(152, 167, 224, .16); border-radius: 6px; background: rgba(23, 28, 54, .62); }
+.speed-button { min-width: 27px; padding: 4px 5px; border: 0; border-radius: 4px; color: #818ba8; background: transparent; font: 8px 'DM Mono', monospace; cursor: pointer; transition: .2s ease; }
+.speed-button:hover { color: #dce5ff; }
+.speed-button[aria-pressed="true"] { color: #07121e; background: var(--cyan); box-shadow: 0 0 9px rgba(102,244,255,.35); }
 .restart-button { display: flex; align-items: center; gap: 5px; border: 0; padding: 4px 2px; color: #8490af; background: transparent; font-size: 9px; cursor: pointer; transition: color .2s; }
 .restart-button:hover { color: var(--cyan); }
 .restart-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -209,9 +214,12 @@ kbd { padding: 2px 4px; border: 1px solid rgba(151,168,223,.2); border-radius: 3
   .next-orb span { font-size: 19px; }
   .next-hint { grid-column: 1; grid-row: 2; font-size: 7px; }
   .next-rule, .tip-label, .tip-copy, .tip-glyph { display: none; }
-  .arena-topline { padding: 0 4px 8px; }
-  .arena-caption { font-size: 8px; }
-  .restart-button { font-size: 8px; }
+  .arena-topline { gap: 4px; padding: 0 4px 8px; }
+  .arena-caption { font-size: 7px; letter-spacing: .45px; white-space: nowrap; }
+  .arena-tools { gap: 4px; }
+  .speed-button { min-width: 24px; padding: 4px 3px; font-size: 7px; }
+  .restart-button { gap: 3px; font-size: 7px; }
+  .restart-button svg { width: 12px; height: 12px; }
   .drop-guide { top: 14%; font-size: 7px; }
   .footer { padding: 16px 0 12px; flex-direction: column; align-items: center; gap: 7px; font-size: 7px; }
 }
@@ -220,6 +228,7 @@ kbd { padding: 2px 4px; border: 1px solid rgba(151,168,223,.2); border-radius: 3
   .brand-name span { display: none; }
   .top-actions { gap: 4px; }
   .mode-picker select { min-width: 82px; }
+  .caption-separator, #modeCaption { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }

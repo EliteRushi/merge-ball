@@ -31,7 +31,7 @@
     mode: 'alphabet', bodies: [], particles: [], stars: [], score: 0, merges: 0,
     best: 0, highest: 0, nextLevel: 0, running: true, gameOver: false,
     combo: 1, lastMerge: 0, time: 0, frame: 0, dangerTime: 0,
-    autoDropElapsed: 0,
+    autoDropElapsed: 0, speed: 1,
     width: 0, height: 0, dpr: 1, cx: 0, cy: 0, chamberR: 0, tunnelHalf: 0,
     ambient: false
   };
@@ -222,7 +222,7 @@
     state.gameOver = false;
     state.running = true;
     state.best = getBest();
-    state.nextLevel = randomDropLevel();
+    state.nextLevel = nextDropLevel();
     ui.pause.classList.remove('is-paused');
     ui.pause.setAttribute('aria-label', 'Pause game');
     ui.overlay.classList.add('hidden');
@@ -232,6 +232,15 @@
   function randomDropLevel() {
     const top = state.mode === 'alphabet' ? 3 : 3;
     return Math.floor(Math.random() * (top + 1)) + (state.mode === 'alphabet' ? 0 : 1);
+  }
+
+  function progressionDropLevel() {
+    const threshold = state.mode === 'alphabet' ? 9 : 10;
+    return state.highest >= threshold ? Math.min(maxLevel(), state.highest - 9) : null;
+  }
+
+  function nextDropLevel() {
+    return progressionDropLevel() ?? randomDropLevel();
   }
 
   function updateUI() {
@@ -259,7 +268,7 @@
     const body = createBody(state.nextLevel, x, 20, (Math.random() - .5) * 13, 16);
     state.bodies.push(body);
     playSound('drop', body.level);
-    state.nextLevel = randomDropLevel();
+    state.nextLevel = nextDropLevel();
     updateUI();
   }
 
@@ -344,6 +353,8 @@
     state.merges++;
     state.score += Math.round((level + (state.mode === 'alphabet' ? 1 : 0)) * 10 * state.combo);
     state.highest = Math.max(state.highest, level);
+    const progressingDropLevel = progressionDropLevel();
+    if (progressingDropLevel !== null) state.nextLevel = progressingDropLevel;
     if (state.score > state.best) {
       state.best = state.score;
       saveBest();
@@ -492,7 +503,7 @@
   function update(dt) {
     state.time += dt;
     state.frame++;
-    const step = Math.min(dt, .026);
+    const step = Math.min(dt, .04);
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
       p.life -= step;
@@ -720,7 +731,7 @@
   }
 
   function render(now) {
-    const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, .04) : 1 / 60;
+    const dt = (lastFrameTime ? Math.min((now - lastFrameTime) / 1000, .04) : 1 / 60) * state.speed;
     lastFrameTime = now;
     update(dt);
     drawBackground();
@@ -767,11 +778,19 @@
     else stopAmbient();
   });
   ui.volume.addEventListener('input', setVolume);
+  for (const button of document.querySelectorAll('.speed-button')) {
+    button.addEventListener('click', () => {
+      state.speed = Number(button.dataset.speed);
+      for (const option of document.querySelectorAll('.speed-button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+    });
+  }
 
   resize();
   state.best = getBest();
   state.highest = state.mode === 'alphabet' ? 0 : 1;
-  state.nextLevel = randomDropLevel();
+  state.nextLevel = nextDropLevel();
   updateUI();
   requestAnimationFrame(render);
 })();
