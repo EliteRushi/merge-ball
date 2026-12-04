@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070914">
+  <title>Neon Gravity Merge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Gravity Merge home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">NEON<span>GRAVITY</span></span>
+      </a>
+      <div class="top-actions">
+        <label class="mode-picker">
+          <span class="sr-only">Game mode</span>
+          <select id="modeSelect" aria-label="Game mode">
+            <option value="alphabet">Alphabet</option>
+            <option value="number">Numbers</option>
+          </select>
+          <span class="select-chevron" aria-hidden="true">⌄</span>
+        </label>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Turn sound on" title="Sound">
+          <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+        </button>
+        <button class="icon-button" id="ambientButton" type="button" aria-label="Turn ambient sound on" title="Ambient sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-8 6 8 9 0s6 8 9 0"/></svg>
+        </button>
+        <button class="icon-button" id="pauseButton" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg>
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="status-dot"></span> A LITTLE COSMIC ALCHEMY</div>
+      <h1>Let gravity <span>do its thing.</span></h1>
+      <p>Drop. Merge. Make something brilliant.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Neon Gravity Merge game">
+      <aside class="stats-panel glass-panel" aria-label="Game statistics">
+        <div class="stat-block score-block">
+          <div class="stat-label">SCORE <span class="tiny-star">✦</span></div>
+          <div class="stat-value" id="scoreValue">0</div>
+          <div class="high-score">BEST <span id="bestValue">0</span></div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <div class="stat-label">TOP MERGE</div>
+          <div class="top-merge">
+            <span class="mini-orb" id="topOrb">A</span>
+            <span id="topValue">—</span>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">MERGES</div>
+          <div class="stat-value stat-small" id="mergeValue">0</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">COMBO</div>
+          <div class="combo-value" id="comboValue">×1</div>
+        </div>
+      </aside>
+
+      <div class="arena-wrap">
+        <div class="arena-topline">
+          <div class="arena-caption"><span class="live-dot"></span> GRAVITY CHAMBER <span class="caption-separator">/</span> <span id="modeCaption">ALPHABET MODE</span></div>
+          <button class="restart-button" id="restartButton" type="button" aria-label="Restart game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.6 9a7.5 7.5 0 0 1 12.7-2L20 12m-.6 3a7.5 7.5 0 0 1-12.7 2L4 12"/></svg>
+            <span>RESTART</span>
+          </button>
+        </div>
+        <div class="canvas-shell" id="canvasShell">
+          <canvas id="gameCanvas" aria-label="Game arena. Click the tunnel or press space to drop an element."></canvas>
+          <div class="drop-guide"><span>CLICK TO DROP</span><i></i></div>
+          <div class="overlay hidden" id="overlay">
+            <div class="overlay-card glass-panel">
+              <span class="overlay-kicker" id="overlayKicker">TAKE A BREATHER</span>
+              <h2 id="overlayTitle">Paused</h2>
+              <p id="overlayMessage">The cosmos can wait.</p>
+              <button id="overlayButton" type="button">KEEP PLAYING <span>→</span></button>
+            </div>
+          </div>
+          <div class="sound-controls" id="soundControls">
+            <label for="volumeSlider">VOLUME</label>
+            <input id="volumeSlider" type="range" min="0" max="100" value="38" aria-label="Sound volume">
+          </div>
+        </div>
+      </div>
+
+      <aside class="next-panel glass-panel" aria-label="Next element">
+        <div class="stat-label">UP NEXT</div>
+        <div class="next-orb" id="nextOrb"><span id="nextValue">A</span></div>
+        <div class="next-hint">TAP THE TUNNEL<br>OR PRESS <kbd>SPACE</kbd></div>
+        <div class="next-rule"></div>
+        <div class="tip-label">THE IDEA</div>
+        <p class="tip-copy">Two alike find each other. Something new is born.</p>
+        <div class="tip-glyph" aria-hidden="true">✳</div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>MADE OF STARDUST &amp; GOOD TIMING</span>
+      <span class="footer-controls"><kbd>SPACE</kbd> DROP <i>·</i> <kbd>P</kbd> PAUSE <i>·</i> <kbd>R</kbd> RESTART</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
